@@ -1,0 +1,41 @@
+{
+    "name": "hitechcloud/rdap-sdk",
+    "description": "Official PHP SDK for HiTechCloud RDAP",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["hitechcloud", "rdap", "sdk", "api"],
+    "homepage": "https://developers.hitechcloud.vn/sdk",
+    "authors": [
+        {"name": "HiTechCloud", "email": "support@hitechcloud.vn"}
+    ],
+    "support": {
+        "issues": "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/issues",
+        "source": "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk",
+        "docs": "https://developers.hitechcloud.vn/sdk"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "HiTechCloud\\Rdap\\": "php/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HiTechCloud\\Rdap\\Tests\\": "php/tests/"
+        }
+    },
+    "archive": {
+        "exclude": ["/typescript", "/python", "/go", "/java", "/csharp", "/ruby", "/rust", "/.github"]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

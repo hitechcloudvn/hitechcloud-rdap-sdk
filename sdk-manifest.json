@@ -1,0 +1,206 @@
+{
+  "key": "rdap",
+  "title": "HiTechCloud RDAP",
+  "summary_en": "Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. No authentication; personal data redacted.",
+  "summary_vi": "Dịch vụ RDAP công khai (RFC 7480–9083) của nhà đăng ký HiTechCloud, kèm endpoint kiểm tra/WHOIS văn bản kiểu cũ. Không cần khoá; dữ liệu cá nhân đã che.",
+  "products": [
+    "/tra-cuu-vong-doi-ten-mien-whois-ten-mien",
+    "/ten-mien"
+  ],
+  "portal": "https://rdap.hitechcloud.vn/help",
+  "docs": "https://developers.hitechcloud.vn/ten-mien",
+  "base_url": "https://rdap.hitechcloud.vn",
+  "env_prefix": "HITECHCLOUD_RDAP",
+  "auth": {
+    "type": "none"
+  },
+  "idempotency_header": null,
+  "error_format": "application/rdap+json {\"rdapConformance\":[…],\"notices\":[…],\"errorCode\":404,\"title\":\"Not Found\",\"description\":[\"…\"]}",
+  "endpoints": [
+    {
+      "id": "health",
+      "group": "system",
+      "method": "GET",
+      "path": "/health",
+      "summary_en": "RDAP service health.",
+      "summary_vi": "Tình trạng dịch vụ RDAP.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "help",
+      "group": "rdap",
+      "method": "GET",
+      "path": "/help",
+      "summary_en": "RDAP help: conformance, terms of service and supported queries (application/rdap+json).",
+      "summary_vi": "Trợ giúp RDAP: chuẩn tuân thủ, điều khoản, truy vấn hỗ trợ (application/rdap+json).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getDomain",
+      "group": "rdap",
+      "method": "GET",
+      "path": "/domain/{name}",
+      "summary_en": "RDAP domain lookup (RFC 9083) for domains sponsored by this registrar and the HiTechCloud registry TLDs; personal data redacted.",
+      "summary_vi": "Tra RDAP tên miền (RFC 9083) do nhà đăng ký này quản lý và các TLD registry HiTechCloud; dữ liệu cá nhân đã che.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getNameserver",
+      "group": "rdap",
+      "method": "GET",
+      "path": "/nameserver/{name}",
+      "summary_en": "RDAP nameserver lookup (HiTechCloud registry TLDs only; others 404).",
+      "summary_vi": "Tra RDAP nameserver (chỉ TLD registry HiTechCloud; còn lại 404).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getEntity",
+      "group": "rdap",
+      "method": "GET",
+      "path": "/entity/{handle}",
+      "summary_en": "RDAP entity lookup (registry contacts/registrars of HiTechCloud registry TLDs).",
+      "summary_vi": "Tra RDAP entity (contact/nhà đăng ký của registry HiTechCloud).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "legacyCheckExists",
+      "group": "legacy",
+      "method": "GET",
+      "path": "/api2/check_exists.php",
+      "summary_en": "Legacy availability check: 1 available, 0 registered, -1 error (text/plain); format=text gives AVAILABLE/REGISTERED/ERROR.",
+      "summary_vi": "Kiểm tra còn trống kiểu cũ: 1 trống, 0 đã đăng ký, -1 lỗi (text/plain); format=text trả AVAILABLE/REGISTERED/ERROR.",
+      "query": [
+        {
+          "name": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain name"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string",
+          "description": "text"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "legacyRdapCheck",
+      "group": "legacy",
+      "method": "GET",
+      "path": "/api2/rdap_check.php",
+      "summary_en": "Legacy check returning AVAILABLE/REGISTERED/ERROR (text/plain).",
+      "summary_vi": "Kiểm tra kiểu cũ trả AVAILABLE/REGISTERED/ERROR (text/plain).",
+      "query": [
+        {
+          "name": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain name"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "legacyWhois",
+      "group": "legacy",
+      "method": "GET",
+      "path": "/api2/whois.php",
+      "summary_en": "Legacy WHOIS text (redacted).",
+      "summary_vi": "WHOIS dạng văn bản kiểu cũ (đã che).",
+      "query": [
+        {
+          "name": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain name"
+        },
+        {
+          "name": "ascii",
+          "required": false,
+          "type": "string",
+          "description": "1 = strip non-ASCII"
+        },
+        {
+          "name": "enc",
+          "required": false,
+          "type": "string",
+          "description": "html = HTML-escaped"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "legacyRdapWhois",
+      "group": "legacy",
+      "method": "GET",
+      "path": "/api2/rdap_whois.php",
+      "summary_en": "Legacy RDAP-derived WHOIS text.",
+      "summary_vi": "WHOIS văn bản lấy từ RDAP, kiểu cũ.",
+      "query": [
+        {
+          "name": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain name"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "RDAP: 60 requests/min per IP (429 with RDAP error body). Legacy /api2: 600 requests/min per IP. WHOIS port 43 is a separate service.",
+  "rate_limits_vi": "RDAP: 60 lượt/phút/IP (429 kèm thân lỗi RDAP). /api2 kiểu cũ: 600 lượt/phút/IP. WHOIS cổng 43 là dịch vụ riêng.",
+  "sandbox": false
+}
