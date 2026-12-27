@@ -21,10 +21,10 @@ const String envKey = "HITECHCLOUD_RDAP_KEY";
 const String envSecret = "HITECHCLOUD_RDAP_SECRET";
 
 /// SDK version.
-const String sdkVersion = '0.2.0';
+const String sdkVersion = '0.2.1';
 
 /// Default User-Agent.
-const String userAgent = 'hitechcloud-rdap-dart/0.2.0';
+const String userAgent = 'hitechcloud-rdap-dart/0.2.1';
 
 const Set<int> _retryableStatus = {429, 502, 503, 504};
 final RegExp _codePattern = RegExp(r'^[a-z][a-z0-9_.-]*$');

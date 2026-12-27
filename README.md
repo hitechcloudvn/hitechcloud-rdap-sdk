@@ -34,17 +34,17 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases/download/v0.2.0/hitechcloud-rdap-0.2.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-rdap @ git+https://github.com/hitechcloudvn/hitechcloud-rdap-sdk@v0.2.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-rdap-sdk/go@v0.2.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases/download/v0.2.1/hitechcloud-rdap-0.2.1.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-rdap @ git+https://github.com/hitechcloudvn/hitechcloud-rdap-sdk@v0.2.1#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-rdap-sdk/go@v0.2.1` |
 | PHP 8.1+ | `composer require hitechcloud/rdap-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/rdap-sdk)) |
-| Java 17+ | download `hitechcloud-rdap-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-rdap:0.2.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Rdap.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Rdap` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-rdap", git: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-rdap-0.2.1.jar` from the release (Maven `vn.hitechcloud:hitechcloud-rdap:0.2.1` once published) |
+| C# / .NET 8 | download `HiTechCloud.Rdap.0.2.1.nupkg` from the release (`dotnet add package HiTechCloud.Rdap` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-rdap", git: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk", tag: "v0.2.1", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-rdap` ([crates.io](https://crates.io/crates/hitechcloud-rdap)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-rdap-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git", from: "0.2.0")`, product `HiTechCloudRdap` |
-| Dart 3.3+ / Flutter | `hitechcloud_rdap: {git: {url: https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_rdap` once on pub.dev) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-rdap-kotlin:0.2.1")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git", from: "0.2.1")`, product `HiTechCloudRdap` |
+| Dart 3.3+ / Flutter | `hitechcloud_rdap: {git: {url: https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_rdap` once on pub.dev) |
 
 ## Quick start
 

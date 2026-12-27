@@ -1,6 +1,6 @@
 # HiTechCloud RDAP — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-rdap:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-rdap:0.2.1` (Java 17+).
 
 ```java
 RdapClient client = ClientOptions.builder()
