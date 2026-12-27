@@ -7,7 +7,7 @@
 
 Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. No authentication; personal data redacted.
 
-Official SDKs for **HiTechCloud RDAP** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 9 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud RDAP** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 9 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -30,18 +30,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases/download/v0.1.0/hitechcloud-rdap-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-rdap @ git+https://github.com/hitechcloudvn/hitechcloud-rdap-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-rdap-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/releases/download/v0.2.0/hitechcloud-rdap-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-rdap @ git+https://github.com/hitechcloudvn/hitechcloud-rdap-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-rdap-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/rdap-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/rdap-sdk)) |
-| Java 17+ | download `hitechcloud-rdap-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-rdap:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Rdap.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Rdap` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-rdap", git: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-rdap-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-rdap:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Rdap.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Rdap` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-rdap", git: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-rdap` ([crates.io](https://crates.io/crates/hitechcloud-rdap)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-rdap-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git", from: "0.2.0")`, product `HiTechCloudRdap` |
+| Dart 3.3+ / Flutter | `hitechcloud_rdap: {git: {url: https://github.com/hitechcloudvn/hitechcloud-rdap-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_rdap` once on pub.dev) |
 
 ## Quick start
 
@@ -70,7 +73,28 @@ client, err := rdap.NewClient(rdap.Options{}) // reads HITECHCLOUD_RDAP_*
 result, err := client.System.Health(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Rdap() // reads HITECHCLOUD_RDAP_*
+val result = client.system.health() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Rdap() // reads HITECHCLOUD_RDAP_*
+let result = try await client.system.health()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Rdap(); // reads HITECHCLOUD_RDAP_*
+final result = await client.system.health();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 

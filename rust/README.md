@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud RDAP. Async (Tokio + reqwest with rustls); ena
 
 ```toml
 [dependencies]
-hitechcloud-rdap = "0.1"
+hitechcloud-rdap = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
