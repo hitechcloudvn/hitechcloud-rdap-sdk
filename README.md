@@ -1,32 +1,32 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud RDAP SDK: Look up domains, nameservers and entities of HiTechCloud RDAP from 11 languages"></p>
 
 # HiTechCloud RDAP SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the public RDAP service of the HiTechCloud registrar (RFC 7480 to 9083), plus the older text endpoints for existence checks and WHOIS output. For developers who need structured domain data. No key is needed; personal data is redacted by the server.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-rdap-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-rdap-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Four lookups and four legacy calls: Domain; Nameserver; Entity; Legacy text; One API in 11 languages; No API key to manage"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Create the client → Ask → Read → Handle 404"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-rdap-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Public RDAP (RFC 7480-9083) service of the HiTechCloud registrar, plus legacy plain-text check/WHOIS endpoints. No authentication; personal data redacted.
-
-Official SDKs for **HiTechCloud RDAP** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 9 endpoints in 3 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://rdap.hitechcloud.vn` |
 | Authentication | None (public endpoints) |
 | Portal (keys, settings) | <https://rdap.hitechcloud.vn/help> |
 | Documentation | <https://developers.hitechcloud.vn/ten-mien> |
 | Products | [/tra-cuu-vong-doi-ten-mien-whois-ten-mien](https://hitechcloud.vn/tra-cuu-vong-doi-ten-mien-whois-ten-mien), [/ten-mien](https://hitechcloud.vn/ten-mien) |
 | Laravel package | [hitechcloudvn/hitechcloud-rdap-laravel](https://github.com/hitechcloudvn/hitechcloud-rdap-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_RDAP_URL` | Base URL (default `https://rdap.hitechcloud.vn`) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Public, CORS * on RDAP responses. Paths also accepted with /rdap prefix (e.g. /rdap/domain/{name}).
 
 ## Install
 
@@ -53,7 +53,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 ```ts
 import { Rdap } from "hitechcloud-rdap";
 
-const client = new Rdap({  });
+const client = new Rdap();
 const result = await client.system.health();
 ```
 
@@ -96,6 +96,16 @@ final result = await client.system.health();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_RDAP_URL` | Base URL (default `https://rdap.hitechcloud.vn`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> The service is public and RDAP answers allow any origin (CORS). Paths are also accepted with an `/rdap` prefix, for example `/rdap/domain/{name}`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -115,6 +125,7 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `application/rdap+json {"rdapConformance":[…],"notices":[…],"errorCode":404,"title":"Not Found","description":["…"]}`.
+
 ## Limits
 
 RDAP: 60 requests/min per IP (429 with RDAP error body). Legacy /api2: 600 requests/min per IP. WHOIS port 43 is a separate service.
@@ -130,3 +141,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
