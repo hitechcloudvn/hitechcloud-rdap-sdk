@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-rdap-sdk-en.pptx) · [PDF](hitechcloud-rdap-s
 | WHOIS text is parsed with fragile patterns | RDAP returns JSON with dates, status and nameservers |
 | A missing domain looks like any other error | A 404 becomes a typed not-found error |
 | Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
-| Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## Four lookups and four legacy calls
 

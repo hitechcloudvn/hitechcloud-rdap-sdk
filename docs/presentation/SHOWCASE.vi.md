@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-rdap-sdk-vi.pptx) · [PDF](hitechcloud-rdap
 | Văn bản WHOIS phải tách bằng mẫu dễ vỡ | RDAP trả JSON có ngày, trạng thái và nameserver |
 | Tên miền không tồn tại trông như mọi lỗi khác | Mã 404 trở thành lỗi not-found có kiểu riêng |
 | Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
-| Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## Bốn kiểu tra cứu và bốn lời gọi kiểu cũ
 
